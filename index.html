@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>for rhea, hehe</title>
+    <title>for u, baby</title>
     <style>
-        /* reset – still like a blank notebook page */
         * {
             margin: 0;
             padding: 0;
@@ -13,271 +12,198 @@
         }
 
         body {
-            background-color: #e7e4da;
-            font-family: 'Georgia', 'Times New Roman', 'Cormorant Garamond', serif;
+            background-color: #f2eee9;
+            font-family: 'Georgia', 'Times New Roman', serif;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 15px;
-            background-image: radial-gradient(circle at 30% 40%, rgba(0,0,0,0.02) 0%, transparent 30%);
+            padding: 16px;
         }
 
         .letter-card {
-            background-color: #fcf9f2;
+            background-color: #fffbf5;
             max-width: 440px;
             width: 100%;
-            padding: 2.2rem 1.8rem;
-            border-radius: 2px;
-            box-shadow: 
-                0 2px 4px rgba(0,0,0,0.02),
-                0 8px 20px rgba(0,0,0,0.05),
-                0 0 0 1px #e3ddcf inset,
-                0 0 0 2px #f5efe3 inset;
-            position: relative;
-        }
-
-        .letter-card::after {
-            content: '';
-            position: absolute;
-            top: 6px; left: 6px; right: 6px; bottom: 6px;
-            border: 1px dashed #d9d0bd;
-            pointer-events: none;
-            opacity: 0.4;
-            border-radius: 0;
+            padding: 2rem 1.8rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 0 0 1px #e8e0d5 inset;
         }
 
         .date {
             font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            color: #988f7a;
+            color: #b4a89a;
             text-transform: uppercase;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #ddd6c4;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ece3d9;
             padding-bottom: 0.5rem;
-            display: flex;
-            justify-content: space-between;
             font-family: 'Courier New', monospace;
-            font-weight: 400;
+        }
+
+        .to-rhea {
+            font-size: 1.3rem;
+            color: #5f5541;
+            margin-bottom: 1rem;
+        }
+
+        .to-rhea strong {
+            font-weight: 500;
+            border-bottom: 1px solid #dccfc0;
         }
 
         .message-body {
-            min-height: 260px;
-            margin: 1.8rem 0 2rem 0;
-            position: relative;
+            margin: 0.5rem 0 0.5rem 0;
         }
 
         #line {
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             line-height: 1.5;
-            color: #2f2e2b;
+            color: #3a3530;
             font-weight: 400;
-            font-family: 'Georgia', 'Times', serif;
             word-break: break-word;
-            transition: opacity 0.15s ease;
-            border-left: 3px solid #d3c9b5;
-            padding-left: 1rem;
-            quotes: "“" "”" "‘" "’";
+            border-left: 3px solid #e0d3c2;
+            padding-left: 1.2rem;
         }
 
         #line::before {
             content: '“';
-            font-size: 2rem;
-            color: #baae94;
+            font-size: 2.2rem;
+            color: #c9b9a6;
             margin-right: 4px;
         }
 
         #line::after {
             content: '”';
-            font-size: 2rem;
-            color: #baae94;
+            font-size: 2.2rem;
+            color: #c9b9a6;
             margin-left: 4px;
-            vertical-align: top;
+        }
+
+        .photo-section {
+            margin: 2rem 0 1.5rem 0;
+            text-align: center;
+            border-top: 1px dashed #dccfc0;
+            padding-top: 1.5rem;
+        }
+
+        .photo-frame {
+            border: 1px solid #e2d7cb;
+            padding: 8px;
+            background-color: #faf7f2;
+            border-radius: 4px;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .photo-caption {
+            font-size: 1rem;
+            color: #b4a394;
+            margin-top: 8px;
+            font-family: 'Georgia', monospace;
         }
 
         .signature-block {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 2rem;
-            border-top: 2px solid #e1d8c6;
+            margin-top: 1rem;
+            border-top: 2px solid #ece3d9;
             padding-top: 1.2rem;
-            color: #776e5b;
         }
 
         .hector {
-            font-size: 1.4rem;
-            font-family: 'Courier New', monospace;
-            font-weight: 400;
-            letter-spacing: -0.5px;
+            font-size: 1.5rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #5f5541;
         }
 
-        .hector span {
-            font-size: 0.9rem;
-            color: #aa9f8a;
-            margin-left: 5px;
-        }
-
-        /* container for heart + tap instruction */
         .heart-tap-area {
             display: flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
             padding: 8px 4px;
-            -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+            -webkit-tap-highlight-color: transparent;
         }
 
         .tiny-heart {
-            font-size: 1.8rem;
-            line-height: 1;
-            color: #b2956e;
-            transition: opacity 0.1s;
-            opacity: 0.8;
+            font-size: 2rem;
+            color: #cbad8e;
         }
 
         .tap-label {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-family: 'Courier New', monospace;
-            color: #9b907b;
-            letter-spacing: 0.3px;
-            text-transform: lowercase;
-            border-bottom: 1px dotted #cbbc9f;
-        }
-
-        .heart-tap-area:active .tiny-heart {
-            opacity: 1;
-            transform: scale(1.1);
-        }
-
-        .heart-tap-area:active .tap-label {
-            opacity: 0.7;
-        }
-
-        .to-rhea {
-            font-size: 1.3rem;
-            font-weight: 400;
-            color: #5f5541;
-            margin-bottom: 0.2rem;
-            font-family: 'Georgia', serif;
-        }
-
-        .to-rhea strong {
-            font-weight: 500;
-            border-bottom: 1px solid #c6b79b;
+            color: #b4a394;
+            border-bottom: 1px dotted #dccfc0;
         }
     </style>
 </head>
 <body>
     <div class="letter-card">
-        <!-- top: date only - removed "manila" -->
         <div class="date">
-            <span>27 • 03 • 26</span>
-            <span></span> <!-- empty span to keep flex spacing but no text -->
+            <span></span>
         </div>
 
         <div class="to-rhea">
-            <strong>rhea,</strong>
+            <strong>to rhea nicole,</strong>
         </div>
 
         <div class="message-body">
-            <div id="line">i like the way you exist.</div>
+            <div id="line">i never thought i'd feel this way about anyone.</div>
         </div>
 
-        <!-- signature area: hector + combined heart and "tap here" -->
+        <div class="photo-section">
+            <div class="photo-frame">
+                <img src="IMG_20260205_212539_111.jpg" alt="rhea nicole" id="myPhoto">
+                <div class="photo-caption">us, first ever pic natin </div>
+            </div>
+        </div>
+
         <div class="signature-block">
             <div class="hector">
-                hector <span>—</span>
+                love, hector
             </div>
             <div class="heart-tap-area" id="heartTap">
                 <span class="tiny-heart">♡</span>
-                <span class="tap-label"><< here baby</span>
+                <span class="tap-label"><-- here baby</span>
             </div>
         </div>
     </div>
 
     <script>
-        (function() {
-            // all the messages remain – but now activated only by heart tap
-            const softLines = [
-                "your skin smells like linen and rain.",
-                "i remember the way you fix your hair.",
-                "you exist so gently it confuses me.",
-                "you talk with your hands. i like that."
-            ];
+        const lines = [
+            "i never thought i'd feel this way about anyone.",
+            "you're the first thing i think about when i wake up.",
+            "i don't know how you do it, but you make everything better.",
+            "with you, even the quiet moments feel special.",
+            "i'm not good with words, but with you i want to try.",
+            "you're the only person i want to talk to at the end of the day.",
+            "i didn't believe in 'the one' until i met you.",
+            "being with you feels like coming home.",
+            "i'd choose you, every single time.",
+            "this is it. you're it."
+        ];
 
-            const honestLines = [
-                "i get nervous when you look at me directly.",
-                "sometimes i don't know what to say around you.",
-                "i think about you more than i should.",
-                "you're not perfect. but i don't care."
-            ];
+        const mainLine = document.getElementById('line');
+        const heartTap = document.getElementById('heartTap');
+        
+        let currentIndex = 0;
 
-            const heavyLines = [
-                "i'm afraid you'll realize i'm just a guy.",
-                "you make me want to be less of an idiot.",
-                "i don't know how to say this without sounding stupid.",
-                "it's not just physical. it's the way you laugh."
-            ];
+        function nextLine() {
+            mainLine.textContent = lines[currentIndex];
+            currentIndex = (currentIndex + 1) % lines.length;
+        }
 
-            const quietLines = [
-                "your silence feels like home.",
-                "we don't always have to talk.",
-                "i like watching you read.",
-                "some things don't need words."
-            ];
-
-            const stupidLines = [
-                "i'd share my fries with you. always.",
-                "you're the only person i'd send memes to.",
-                "remember when we laughed at nothing? i do.",
-                "i like you. there. i said it."
-            ];
-
-            const yoursLines = [
-                "i'm not good at this. but i'm yours.",
-                "call me yours. i dare you.",
-                "i don't want to be just anyone to you.",
-                "i'd choose you. even on hard days."
-            ];
-
-            // combine everything into one quiet pool – no buttons, just one interaction
-            const allLines = [
-                ...softLines,
-                ...honestLines,
-                ...heavyLines,
-                ...quietLines,
-                ...stupidLines,
-                ...yoursLines
-            ];
-
-            const mainLine = document.getElementById('line');
-            const heartTap = document.getElementById('heartTap');
-
-            // cycle through lines, one by one, like flipping a small note
-            let currentIndex = 0;
-
-            function nextLine() {
-                // smooth but simple
-                mainLine.style.opacity = '0.7';
-                setTimeout(() => {
-                    mainLine.textContent = allLines[currentIndex];
-                    mainLine.style.opacity = '1';
-                }, 40);
-
-                // move to next, loop back gently
-                currentIndex = (currentIndex + 1) % allLines.length;
-            }
-
-            // each tap on the heart area changes the message
-            heartTap.addEventListener('click', function(e) {
-                e.preventDefault();  // just to be safe
-                nextLine();
-            });
-
-            // initial line is set – no extra fluff
-
-        })();
+        heartTap.addEventListener('click', nextLine);
     </script>
 </body>
 </html>
