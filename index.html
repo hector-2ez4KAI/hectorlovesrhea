@@ -5,35 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>for u, baby</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="intro.css">
 </head>
 <body>
-    <div class="letter-card">
-        <div class="date">
-            <time id="letterDate"></time>
-        </div>
 
-        <p class="to-rhea"><strong>to rhea nicole,</strong></p>
+    <!-- ===== SCROLL INTRO (frames 1-6) ===== -->
+    <section class="intro" id="intro">
+        <div class="intro-stage">
+            <canvas id="scene3d"></canvas>
+            <div class="edge-strip" id="edgeStrip"></div>
+            <div class="scroll-hint" id="scrollHint">scroll</div>
 
-        <div class="message-body">
-            <p id="line" aria-live="polite">i never thought i'd feel this way about anyone.</p>
-        </div>
+            <div class="chat" id="chat">
+                <div class="chat-page" id="chatList">
+                    <!-- frame 4 -->
+                    <div class="chat-row"><div class="avatar"></div><div class="bubble">Hi love!</div></div>
+                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i know myself na masakit ang buhay, but at least kaupod ko ikaw hanggang sa maging succesful kita na duwa</div></div>
+                    <div class="chat-row typing-row"><div class="avatar"></div><div class="bubble typing"><i></i><i></i><i></i></div></div>
+                    <!-- frame 5 (keeps adding to the same conversation) -->
+                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i’m so glad i found you! I love you so muchhhh</div></div>
+                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i’ll always do my best to keep on loving you everyday, forever!</div></div>
+                    <div class="chat-row photo-row"><div class="avatar"></div>
+                        <div class="col"><div class="bubble strong">hector send a photo</div>
+                        <button class="tap-view" id="tapView" type="button">tap to view</button></div>
+                    </div>
+                    <div class="chat-row photo-row"><div class="avatar"></div>
+                        <div class="col"><div class="bubble strong">hector send a video</div>
+                        <button class="tap-view tap-video" data-i="0" type="button">tap to view</button></div>
+                    </div>
+                    <div class="chat-row photo-row"><div class="avatar"></div>
+                        <div class="col"><div class="bubble strong">hector send a video</div>
+                        <button class="tap-view tap-video" data-i="1" type="button">tap to view</button></div>
+                    </div>
+                    <div class="chat-row photo-row"><div class="avatar"></div>
+                        <div class="col"><div class="bubble strong">hector send a video</div>
+                        <button class="tap-view tap-video" data-i="2" type="button">tap to view</button></div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="photo-section">
-            <div class="photo-frame">
-                <img src="IMG_20260205_212539_111.jpg" alt="mwehehe" id="myPhoto">
-                <p class="photo-caption">our first ever photo together</p>
+            <!-- videos -->
+            <div class="video-page" id="videoPage">
+                <button class="close-btn" id="videoClose" type="button">close ✕</button>
+                <div class="video-box"><video id="videoEl" playsinline controls preload="metadata"></video>
+                <p class="video-err" id="videoErr"></p></div>
+            </div>
+
+            <!-- frame 6 -->
+            <div class="photo-page" id="photoPage">
+                <div class="avatar"></div>
+                <div class="photo-slot" id="photoSlot"></div>
             </div>
         </div>
+    </section>
 
-        <div class="signature-block">
-            <p class="hector">love, hector</p>
-            <button class="heart-tap-area" id="heartTap" type="button" aria-label="Read the next note">
-                <span class="tiny-heart">♡</span>
-                <span class="tap-label">tap here</span>
-            </button>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="intro.js"></script>
 </body>
 </html>
