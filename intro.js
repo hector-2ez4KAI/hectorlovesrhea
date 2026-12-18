@@ -11,9 +11,15 @@
     ],
     // The .mp4 files are in the project root, in chat-button order.
     VIDEO_SRCS: [
-      'video1-with-audio.mp4',
-      'video2-with-audio.mp4',
-      'video3-with-audio.mp4'
+      'video1.mp4',
+      'video2.mp4',
+      'video3.mp4'
+    ],
+    // The source MP4s are silent; these tracks are synchronized during playback.
+    VIDEO_AUDIO_SRCS: [
+      'video1.mp3',
+      'video2.mp3',
+      'video3.mp3'
     ],
     // small round profile pic used in the chat (frames 4-6). Falls back to an "H" if missing.
     AVATAR_SRC: '3a40c3d8-6593-4a2e-a206-5a2df45fdadf.jpg',
@@ -121,6 +127,9 @@
   tapBtns.forEach(function (bt, k) { bt._at = rowStarts[4 + k] + 0.025; });
   var photoOpen = false, photoIndex = 0, photoNextAt = 0, photoTrigger = null, videoTrigger = null;
   var videoPage = document.getElementById('videoPage'), videoEl = document.getElementById('videoEl'), videoErr = document.getElementById('videoErr');
+  var videoSound = document.getElementById('videoSound');
+  var videoSoundPlayPending = false;
+  var videoSoundSyncTolerance = 0.08;
   var backgroundMusic = document.getElementById('backgroundMusic');
   var musicStartPending = false;
   var musicStarted = false;
@@ -221,23 +230,72 @@
   document.getElementById('photoClose').addEventListener('click', closePhoto);
   document.getElementById('previousPhoto').addEventListener('click', function () { showPhoto(photoIndex - 1); });
   document.getElementById('nextPhoto').addEventListener('click', function () { showPhoto(photoIndex + 1); });
-  function enableVideoAudio() {
-    videoEl.defaultMuted = false;
-    videoEl.muted = false;
-    videoEl.volume = 1;
-    if (videoEl.audioTracks) {
-      for (var a = 0; a < videoEl.audioTracks.length; a++) videoEl.audioTracks[a].enabled = true;
+  function startVideoSound() {
+    if (!videoPage.classList.contains('open') || videoEl.paused || videoEl.seeking || videoEl.readyState < 3) return;
+    videoSound.volume = videoEl.volume;
+    videoSound.muted = videoEl.muted;
+    videoSound.playbackRate = videoEl.playbackRate;
+    if (videoSound.readyState >= 1 && Math.abs(videoSound.currentTime - videoEl.currentTime) > videoSoundSyncTolerance) {
+      videoSound.currentTime = videoEl.currentTime;
+    }
+    if (!videoSound.paused || videoSoundPlayPending) return;
+    var playRequest = videoSound.play();
+    if (playRequest && playRequest.then) {
+      videoSoundPlayPending = true;
+      playRequest.then(function () {
+        videoSoundPlayPending = false;
+      }, function (error) {
+        videoSoundPlayPending = false;
+        if (error.name !== 'AbortError' && videoPage.classList.contains('open')) {
+          videoErr.textContent = 'video audio playback failed: ' + error.message;
+          console.error('Video audio could not play', error);
+        }
+      });
+    } else {
+      videoSoundPlayPending = false;
     }
   }
-  videoEl.addEventListener('loadedmetadata', enableVideoAudio);
+  function syncVideoSound() {
+    if (!videoPage.classList.contains('open')) return;
+    videoSound.volume = videoEl.volume;
+    videoSound.muted = videoEl.muted;
+    videoSound.playbackRate = videoEl.playbackRate;
+    if (videoEl.paused || videoEl.seeking) {
+      videoSound.pause();
+      return;
+    }
+    if (videoSound.readyState >= 1 && Math.abs(videoSound.currentTime - videoEl.currentTime) > videoSoundSyncTolerance) {
+      videoSound.currentTime = videoEl.currentTime;
+    }
+    startVideoSound();
+  }
+  videoEl.addEventListener('playing', startVideoSound);
+  videoEl.addEventListener('canplay', startVideoSound);
+  videoEl.addEventListener('seeked', startVideoSound);
+  videoEl.addEventListener('timeupdate', syncVideoSound);
+  videoEl.addEventListener('waiting', function () { videoSound.pause(); });
+  videoEl.addEventListener('seeking', function () { videoSound.pause(); });
+  videoEl.addEventListener('pause', function () { videoSound.pause(); });
+  videoEl.addEventListener('ended', function () { videoSound.pause(); });
+  videoEl.addEventListener('volumechange', syncVideoSound);
+  videoEl.addEventListener('ratechange', syncVideoSound);
+  videoSound.addEventListener('loadedmetadata', startVideoSound);
   function openVideo(i) {
     videoTrigger = document.activeElement;
     videoErr.textContent = '';
     videoEl.onerror = function () { videoErr.textContent = 'video not found: ' + CONFIG.VIDEO_SRCS[i]; };
+    videoSound.onerror = function () { videoErr.textContent = 'video audio not found: ' + CONFIG.VIDEO_AUDIO_SRCS[i]; };
     videoEl.removeAttribute('muted');
     videoEl.defaultMuted = false;
     videoEl.muted = false;
     videoEl.volume = 1;
+    videoSound.pause();
+    videoSound.src = CONFIG.VIDEO_AUDIO_SRCS[i];
+    videoSound.currentTime = 0;
+    videoSound.volume = videoEl.volume;
+    videoSound.muted = videoEl.muted;
+    videoSound.playbackRate = videoEl.playbackRate;
+    videoSoundPlayPending = false;
     fadeBackgroundMusicTo(0);
     videoEl.src = CONFIG.VIDEO_SRCS[i];
     var requestedVideoSrc = videoEl.src;
@@ -262,6 +320,8 @@
     videoPage.setAttribute('inert', '');
     videoPage.setAttribute('aria-hidden', 'true');
     if (!videoEl.paused) videoEl.pause();
+    videoSound.pause();
+    videoSound.currentTime = 0;
     fadeBackgroundMusicTo(1);
     var trigger = videoTrigger;
     videoTrigger = null;
