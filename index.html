@@ -13,18 +13,16 @@
     <section class="intro" id="intro">
         <div class="intro-stage">
             <canvas id="scene3d"></canvas>
-            <div class="edge-strip" id="edgeStrip"></div>
-            <div class="scroll-hint" id="scrollHint">scroll</div>
+            <div class="scroll-hint" id="scrollHint">Scroll</div>
 
             <div class="chat" id="chat">
                 <div class="chat-page" id="chatList">
                     <!-- frame 4 -->
                     <div class="chat-row"><div class="avatar"></div><div class="bubble">Hi love!</div></div>
-                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i know myself na masakit ang buhay, but at least kaupod ko ikaw hanggang sa maging succesful kita na duwa</div></div>
-                    <div class="chat-row typing-row"><div class="avatar"></div><div class="bubble typing"><i></i><i></i><i></i></div></div>
+                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i know myself na masakit ang buhay, but at least kaupod ko ikaw hanggang sa maging succesful kita na duwa! and just know na whatever happens, i'll be here for you.</div></div>
                     <!-- frame 5 (keeps adding to the same conversation) -->
                     <div class="chat-row"><div class="avatar"></div><div class="bubble">i’m so glad i found you! I love you so muchhhh</div></div>
-                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i’ll always do my best to keep on loving you everyday, forever!</div></div>
+                    <div class="chat-row"><div class="avatar"></div><div class="bubble">i’ll always do my best to keep on loving you everyday, forever my loveeee! MWAAAAAAAAA!</div></div>
                     <div class="chat-row photo-row"><div class="avatar"></div>
                         <div class="col"><div class="bubble strong">hector send a photo</div>
                         <button class="tap-view" id="tapView" type="button">tap to view</button></div>
@@ -44,6 +42,8 @@
                 </div>
             </div>
 
+            <audio id="backgroundMusic" src="Kyle Raphael - Libu-libong buwan uuwian Official Lyric Video.mp3" preload="auto"></audio>
+
             <!-- videos -->
             <div class="video-page" id="videoPage">
                 <button class="close-btn" id="videoClose" type="button">close ✕</button>
@@ -53,6 +53,7 @@
 
             <!-- frame 6 -->
             <div class="photo-page" id="photoPage">
+                <button class="close-btn" id="photoClose" type="button" aria-label="Close photo viewer">close ✕</button>
                 <div class="avatar"></div>
                 <div class="photo-slot" id="photoSlot"></div>
             </div>
