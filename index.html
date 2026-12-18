@@ -13,6 +13,9 @@
     <section class="intro" id="intro">
         <div class="intro-stage">
             <canvas id="scene3d"></canvas>
+            <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+                <span id="scrollProgressFill"></span>
+            </div>
             <div class="scroll-hint" id="scrollHint">Scroll</div>
 
             <div class="chat" id="chat">
@@ -42,20 +45,22 @@
                 </div>
             </div>
 
-            <audio id="backgroundMusic" src="Kyle Raphael - Libu-libong buwan uuwian Official Lyric Video.mp3" preload="auto"></audio>
+            <audio id="backgroundMusic" src="Kyle Raphael - Libu-libong buwan uuwian Official Lyric Video.mp3" preload="metadata"></audio>
 
             <!-- videos -->
-            <div class="video-page" id="videoPage">
-                <button class="close-btn" id="videoClose" type="button">close ✕</button>
-                <div class="video-box"><video id="videoEl" playsinline controls preload="metadata"></video>
+            <div class="video-page" id="videoPage" role="dialog" aria-modal="true" aria-label="Video viewer" aria-hidden="true" inert>
+                <button class="close-btn" id="videoClose" type="button" aria-label="Close video viewer">Close ✕</button>
+                <div class="video-box"><video id="videoEl" playsinline controls preload="metadata" aria-label="Video playback"></video>
                 <p class="video-err" id="videoErr"></p></div>
             </div>
 
             <!-- frame 6 -->
-            <div class="photo-page" id="photoPage">
+            <div class="photo-page" id="photoPage" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" inert>
                 <button class="close-btn" id="photoClose" type="button" aria-label="Close photo viewer">close ✕</button>
                 <div class="avatar"></div>
                 <div class="photo-slot" id="photoSlot"></div>
+                <button class="photo-nav photo-prev" id="previousPhoto" type="button" aria-label="Previous photo">‹</button>
+                <button class="photo-nav photo-next" id="nextPhoto" type="button" aria-label="Next photo">›</button>
             </div>
         </div>
     </section>

@@ -11,9 +11,9 @@
     ],
     // The .mp4 files are in the project root, in chat-button order.
     VIDEO_SRCS: [
-      'b03d9ad9-543f-41e8-b211-9ea709123bae.mp4',
-      '69071078-c7b8-4b7d-acda-e8e75d9d7e45.mp4',
-      'b1ea483e-716d-45ed-8cf3-bb95dc3b78ae.mp4'
+      'video1-with-audio.mp4',
+      'video2-with-audio.mp4',
+      'video3-with-audio.mp4'
     ],
     // small round profile pic used in the chat (frames 4-6). Falls back to an "H" if missing.
     AVATAR_SRC: '3a40c3d8-6593-4a2e-a206-5a2df45fdadf.jpg',
@@ -110,13 +110,16 @@
   });
   var photoPage = document.getElementById('photoPage');
   var hint = document.getElementById('scrollHint');
+  var scrollProgress = document.getElementById('scrollProgress');
+  var scrollProgressFill = document.getElementById('scrollProgressFill');
   var slot = document.getElementById('photoSlot');
+  var prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var photoImage = document.createElement('img');
-  photoImage.src = CONFIG.PHOTO_SRCS[0]; photoImage.alt = 'our photo'; photoImage.draggable = false;
+  photoImage.alt = 'our photo'; photoImage.draggable = false;
   slot.appendChild(photoImage);
   var tapBtns = [document.getElementById('tapView')].concat([].slice.call(document.querySelectorAll('.tap-video')));
   tapBtns.forEach(function (bt, k) { bt._at = rowStarts[4 + k] + 0.025; });
-  var photoOpen = false, photoOpenedAt = 0;
+  var photoOpen = false, photoIndex = 0, photoNextAt = 0, photoTrigger = null, videoTrigger = null;
   var videoPage = document.getElementById('videoPage'), videoEl = document.getElementById('videoEl'), videoErr = document.getElementById('videoErr');
   var backgroundMusic = document.getElementById('backgroundMusic');
   var musicStartPending = false;
@@ -165,7 +168,7 @@
       return;
     }
     if (backgroundMusic.currentTime < musicStartSeconds) backgroundMusic.currentTime = musicStartSeconds;
-    backgroundMusic.volume = videoPage.classList.contains('open') ? 0.1 : 1;
+    backgroundMusic.volume = videoPage.classList.contains('open') ? 0 : 1;
     musicStartPending = true;
     var playRequest = backgroundMusic.play();
     if (playRequest && playRequest.then) {
@@ -187,34 +190,61 @@
     startBackgroundMusic();
   }, { passive: true });
   window.addEventListener('keydown', startBackgroundMusic);
-  CONFIG.PHOTO_SRCS.forEach(function (s) { new Image().src = s; });
-  document.getElementById('tapView').addEventListener('click', function () {
+  function showPhoto(index) {
+    var count = CONFIG.PHOTO_SRCS.length;
+    if (!count) return;
+    photoIndex = (index + count) % count;
+    var photoSrc = CONFIG.PHOTO_SRCS[photoIndex];
+    if (photoImage.getAttribute('src') !== photoSrc) photoImage.src = photoSrc;
+    photoNextAt = performance.now() + 1500;
+  }
+  function openPhoto() {
+    photoTrigger = document.activeElement;
     photoOpen = true;
-    photoOpenedAt = performance.now();
+    photoPage.removeAttribute('inert');
+    photoPage.setAttribute('aria-hidden', 'false');
+    showPhoto(0);
     photoPage.classList.add('open');
-  });
+    document.getElementById('photoClose').focus();
+  }
   function closePhoto() {
+    if (!photoOpen) return;
     photoOpen = false;
     photoPage.classList.remove('open');
+    photoPage.setAttribute('inert', '');
+    photoPage.setAttribute('aria-hidden', 'true');
+    var trigger = photoTrigger;
+    photoTrigger = null;
+    if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true });
   }
+  document.getElementById('tapView').addEventListener('click', openPhoto);
   document.getElementById('photoClose').addEventListener('click', closePhoto);
-  function openVideo(i) {
-    videoErr.textContent = '';
-    videoEl.onerror = function () { videoErr.textContent = 'video not found: ' + CONFIG.VIDEO_SRCS[i]; };
+  document.getElementById('previousPhoto').addEventListener('click', function () { showPhoto(photoIndex - 1); });
+  document.getElementById('nextPhoto').addEventListener('click', function () { showPhoto(photoIndex + 1); });
+  function enableVideoAudio() {
     videoEl.defaultMuted = false;
     videoEl.muted = false;
-    videoEl.removeAttribute('muted');
     videoEl.volume = 1;
     if (videoEl.audioTracks) {
       for (var a = 0; a < videoEl.audioTracks.length; a++) videoEl.audioTracks[a].enabled = true;
     }
-    fadeBackgroundMusicTo(0.1);
-    videoEl.src = CONFIG.VIDEO_SRCS[i];
+  }
+  videoEl.addEventListener('loadedmetadata', enableVideoAudio);
+  function openVideo(i) {
+    videoTrigger = document.activeElement;
+    videoErr.textContent = '';
+    videoEl.onerror = function () { videoErr.textContent = 'video not found: ' + CONFIG.VIDEO_SRCS[i]; };
+    videoEl.removeAttribute('muted');
     videoEl.defaultMuted = false;
     videoEl.muted = false;
     videoEl.volume = 1;
+    fadeBackgroundMusicTo(0);
+    videoEl.src = CONFIG.VIDEO_SRCS[i];
     var requestedVideoSrc = videoEl.src;
+    videoPage.removeAttribute('inert');
+    videoPage.setAttribute('aria-hidden', 'false');
     videoPage.classList.add('open');
+    document.getElementById('videoClose').focus();
     var pr = videoEl.play();
     if (pr && pr.catch) {
       pr.catch(function (error) {
@@ -227,13 +257,41 @@
   }
   function closeVideo() {
     var wasOpen = videoPage.classList.contains('open');
+    if (!wasOpen) return;
     videoPage.classList.remove('open');
+    videoPage.setAttribute('inert', '');
+    videoPage.setAttribute('aria-hidden', 'true');
     if (!videoEl.paused) videoEl.pause();
-    if (wasOpen) fadeBackgroundMusicTo(1);
+    fadeBackgroundMusicTo(1);
+    var trigger = videoTrigger;
+    videoTrigger = null;
+    if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true });
   }
   document.querySelectorAll('.tap-video').forEach(function (b) { b.addEventListener('click', function () { openVideo(+b.getAttribute('data-i')); }); });
   document.getElementById('videoClose').addEventListener('click', closeVideo);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeVideo(); closePhoto(); } });
+  function trapViewerFocus(viewer, event) {
+    var focusable = viewer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !viewer.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !viewer.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeVideo();
+      closePhoto();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    if (photoOpen) trapViewerFocus(photoPage, e);
+    else if (videoPage.classList.contains('open')) trapViewerFocus(videoPage, e);
+  });
 
   function revealRows(p, now) {
     for (var i = 0; i < rows.length; i++) {
@@ -262,9 +320,13 @@
   function frame(now) {
     requestAnimationFrame(frame);
     var dt = Math.min((now - lastNow) / 1000, 0.1); lastNow = now;
-    cur += (target - cur) * (1 - Math.pow(0.0015, dt));
-    if (Math.abs(target - cur) < 0.00005) cur = target;
+    if (prefersReducedMotion) cur = target;
+    else {
+      cur += (target - cur) * (1 - Math.pow(0.0015, dt));
+      if (Math.abs(target - cur) < 0.00005) cur = target;
+    }
     var p = cur;
+    scrollProgressFill.style.transform = 'scaleX(' + p + ')';
 
     var chatOp = clamp((p - 0.60) / 0.06, 0, 1);
     chat.style.opacity = chatOp;
@@ -278,19 +340,16 @@
 
     // frames 4-5: one continuous chat
     revealRows(p, now);
+    // Photos open directly; the close button dismisses the viewer without scrolling.
+    if (p < 0.78) { closePhoto(); closeVideo(); }
     var anyOpen = photoOpen || videoPage.classList.contains('open');
+    scrollProgress.classList.toggle('viewer-open', anyOpen);
     tapBtns.forEach(function (bt, k) {
       bt.style.pointerEvents = (p > bt._at && rows[4 + k].classList.contains('message-ready') && !anyOpen) ? 'auto' : 'none';
     });
 
-    // Photos open directly; the close button dismisses the viewer without scrolling.
-    if (p < 0.78) { closePhoto(); closeVideo(); }
     var nP = CONFIG.PHOTO_SRCS.length;
-    if (photoOpen && nP > 0) {
-      var photoIndex = Math.floor((now - photoOpenedAt) / 1500) % nP;
-      var photoSrc = CONFIG.PHOTO_SRCS[photoIndex];
-      if (photoImage.getAttribute('src') !== photoSrc) photoImage.src = photoSrc;
-    }
+    if (photoOpen && nP > 0 && !prefersReducedMotion && now >= photoNextAt) showPhoto(photoIndex + 1);
   }
   requestAnimationFrame(frame);
 })();
