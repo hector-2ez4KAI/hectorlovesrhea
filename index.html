@@ -4,206 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>for u, baby</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: #f2eee9;
-            font-family: 'Georgia', 'Times New Roman', serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .letter-card {
-            background-color: #fffbf5;
-            max-width: 440px;
-            width: 100%;
-            padding: 2rem 1.8rem;
-            border-radius: 4px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 0 0 1px #e8e0d5 inset;
-        }
-
-        .date {
-            font-size: 0.8rem;
-            color: #b4a89a;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid #ece3d9;
-            padding-bottom: 0.5rem;
-            font-family: 'Courier New', monospace;
-        }
-
-        .to-rhea {
-            font-size: 1.3rem;
-            color: #5f5541;
-            margin-bottom: 1rem;
-        }
-
-        .to-rhea strong {
-            font-weight: 500;
-            border-bottom: 1px solid #dccfc0;
-        }
-
-        .message-body {
-            margin: 0.5rem 0 0.5rem 0;
-        }
-
-        #line {
-            font-size: 1.6rem;
-            line-height: 1.5;
-            color: #3a3530;
-            font-weight: 400;
-            word-break: break-word;
-            border-left: 3px solid #e0d3c2;
-            padding-left: 1.2rem;
-        }
-
-        #line::before {
-            content: '“';
-            font-size: 2.2rem;
-            color: #c9b9a6;
-            margin-right: 4px;
-        }
-
-        #line::after {
-            content: '”';
-            font-size: 2.2rem;
-            color: #c9b9a6;
-            margin-left: 4px;
-        }
-
-        .photo-section {
-            margin: 2rem 0 1.5rem 0;
-            text-align: center;
-            border-top: 1px dashed #dccfc0;
-            padding-top: 1.5rem;
-        }
-
-        .photo-frame {
-            border: 1px solid #e2d7cb;
-            padding: 8px;
-            background-color: #faf7f2;
-            border-radius: 4px;
-            display: inline-block;
-            max-width: 100%;
-        }
-
-        .photo-frame img {
-            width: 100%;
-            max-height: 280px;
-            object-fit: cover;
-            display: block;
-            border-radius: 2px;
-        }
-
-        .photo-caption {
-            font-size: 1rem;
-            color: #b4a394;
-            margin-top: 8px;
-            font-family: 'Georgia', monospace;
-        }
-
-        .signature-block {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 1rem;
-            border-top: 2px solid #ece3d9;
-            padding-top: 1.2rem;
-        }
-
-        .hector {
-            font-size: 1.5rem;
-            font-family: 'Georgia', 'Times New Roman', serif;
-            color: #5f5541;
-        }
-
-        .heart-tap-area {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            padding: 8px 4px;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .tiny-heart {
-            font-size: 2rem;
-            color: #cbad8e;
-        }
-
-        .tap-label {
-            font-size: 0.8rem;
-            font-family: 'Courier New', monospace;
-            color: #b4a394;
-            border-bottom: 1px dotted #dccfc0;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="letter-card">
         <div class="date">
-            <span></span>
+            <time id="letterDate"></time>
         </div>
 
-        <div class="to-rhea">
-            <strong>to rhea nicole,</strong>
-        </div>
+        <p class="to-rhea"><strong>to rhea nicole,</strong></p>
 
         <div class="message-body">
-            <div id="line">i never thought i'd feel this way about anyone.</div>
+            <p id="line" aria-live="polite">i never thought i'd feel this way about anyone.</p>
         </div>
 
         <div class="photo-section">
             <div class="photo-frame">
-                <img src="IMG_20260205_212539_111.jpg" alt="rhea nicole" id="myPhoto">
-                <div class="photo-caption">us, first ever pic natin </div>
+                <img src="IMG_20260205_212539_111.jpg" alt="mwehehe" id="myPhoto">
+                <p class="photo-caption">our first ever photo together</p>
             </div>
         </div>
 
         <div class="signature-block">
-            <div class="hector">
-                love, hector
-            </div>
-            <div class="heart-tap-area" id="heartTap">
+            <p class="hector">love, hector</p>
+            <button class="heart-tap-area" id="heartTap" type="button" aria-label="Read the next note">
                 <span class="tiny-heart">♡</span>
-                <span class="tap-label"><-- here baby</span>
-            </div>
+                <span class="tap-label">tap here</span>
+            </button>
         </div>
     </div>
 
-    <script>
-        const lines = [
-            "i never thought i'd feel this way about anyone.",
-            "you're the first thing i think about when i wake up.",
-            "i don't know how you do it, but you make everything better.",
-            "with you, even the quiet moments feel special.",
-            "i'm not good with words, but with you i want to try.",
-            "you're the only person i want to talk to at the end of the day.",
-            "i didn't believe in 'the one' until i met you.",
-            "being with you feels like coming home.",
-            "i'd choose you, every single time.",
-            "this is it. you're it."
-        ];
-
-        const mainLine = document.getElementById('line');
-        const heartTap = document.getElementById('heartTap');
-        
-        let currentIndex = 0;
-
-        function nextLine() {
-            mainLine.textContent = lines[currentIndex];
-            currentIndex = (currentIndex + 1) % lines.length;
-        }
-
-        heartTap.addEventListener('click', nextLine);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

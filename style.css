@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #f2eee9;
+    color: #3a3530;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 2rem 1.8rem;
+    border: 1px solid #e8e0d5;
+    border-radius: 4px;
+    background: #fffbf5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.date {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ece3d9;
+    color: #91877a;
+    font: 0.8rem "Courier New", monospace;
+    text-transform: uppercase;
+}
+
+.to-rhea {
+    margin-bottom: 1rem;
+    color: #5f5541;
+    font-size: 1.3rem;
+}
+
+.to-rhea strong {
+    font-weight: 500;
+}
+
+.message-body {
+    margin: 0.5rem 0;
+}
+
+#line {
+    min-height: 4.8em;
+    padding-left: 1.2rem;
+    border-left: 3px solid #e0d3c2;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.photo-section {
+    margin: 2rem 0 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ece3d9;
+    text-align: center;
+}
+
+.photo-frame {
+    max-width: 100%;
+    display: inline-block;
+    padding: 8px;
+    border: 1px solid #e2d7cb;
+    border-radius: 4px;
+    background: #faf7f2;
+}
+
+.photo-frame img {
+    width: 100%;
+    max-height: 280px;
+    display: block;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.photo-caption {
+    margin-top: 8px;
+    color: #91877a;
+    font-size: 0.9rem;
+}
+
+.signature-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #ece3d9;
+}
+
+.hector {
+    color: #5f5541;
+    font-size: 1.5rem;
+}
+
+.heart-tap-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.heart-tap-area:focus-visible {
+    outline: 2px solid #a98f74;
+    outline-offset: 4px;
+}
+
+.tiny-heart {
+    color: #a98f74;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.tap-label {
+    color: #91877a;
+    font: 0.8rem "Courier New", monospace;
+}
+
+@media (max-width: 360px) {
+    .letter-card {
+        padding: 1.5rem 1.2rem;
+    }
+
+    #line {
+        font-size: 1.4rem;
+    }
+
+    .signature-block {
+        align-items: flex-end;
+    }
+
+    .hector {
+        font-size: 1.25rem;
+    }
+}
